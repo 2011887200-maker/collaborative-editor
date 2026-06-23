@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>战术板 ⚽</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="list-layout">
+    <div class="list-main">
+      <header>
+        <h1><span class="header-icon">⚽</span> 战术板</h1>
+        <button id="new-proposal-btn" class="btn-primary">+ 新战术</button>
+      </header>
+      <div id="proposal-list">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-title">战术方案</th>
+              <th class="col-investment">预算</th>
+              <th class="col-bump">快速加码</th>
+              <th class="col-time">更新</th>
+              <th class="col-del"></th>
+            </tr>
+          </thead>
+          <tbody id="proposal-tbody"></tbody>
+        </table>
+        <div id="empty-state" style="display:none">
+          <p>暂无战术方案，点击「+ 新战术」开始 ⚽</p>
+        </div>
+      </div>
+    </div>
+
+    <button id="stats-toggle-btn" class="stats-toggle" title="贡献榜">📊</button>
+
+    <div class="list-sidebar" id="stats-sidebar">
+      <div class="stats-panel">
+        <h3>📊 今日贡献榜</h3>
+        <div class="stats-date" id="stats-date"></div>
+        <div class="stats-total" id="stats-total"></div>
+        <ul class="stats-people" id="stats-people"></ul>
+        <div class="stats-recent">
+          <h4>最近加码</h4>
+          <ul id="stats-recent-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

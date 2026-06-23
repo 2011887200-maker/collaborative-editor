@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: collaborative-editor
+    env: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

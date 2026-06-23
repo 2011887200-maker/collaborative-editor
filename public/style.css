@@ -1,0 +1,926 @@
+/* ── Reset & Base ──────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f0f4e8;
+  color: #2c3e50;
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Pitch lines bg ───────────────────────── */
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(46,125,50,0.3) 40px, rgba(46,125,50,0.3) 41px);
+}
+
+/* ── Container ────────────────────────────── */
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 12px;
+}
+
+/* ── Header ────────────────────────────────── */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1b5e20;
+}
+
+.header-icon {
+  font-size: 22px;
+}
+
+/* ── Buttons ───────────────────────────────── */
+
+.btn-primary {
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background: #1b5e20;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ── List Layout ──────────────────────────── */
+
+.list-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.list-main {
+  padding: 16px 12px;
+}
+
+/* ── Stats Sidebar ────────────────────────── */
+
+.stats-toggle {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #1b5e20;
+  color: #fff;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  z-index: 9000;
+  align-items: center;
+  justify-content: center;
+}
+
+.stats-toggle:active {
+  transform: scale(0.95);
+}
+
+.list-sidebar {
+  background: #fff;
+  border-top: 1px solid #e0e0e0;
+  padding: 16px 14px;
+}
+
+/* ── Stats Panel ──────────────────────────── */
+
+.stats-panel h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1b5e20;
+  margin-bottom: 8px;
+}
+
+.stats-date {
+  font-size: 12px;
+  color: #95a5a6;
+  margin-bottom: 4px;
+}
+
+.stats-total {
+  font-size: 20px;
+  font-weight: 700;
+  color: #27ae60;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8f5e9;
+}
+
+.stats-people {
+  list-style: none;
+  margin-bottom: 16px;
+}
+
+.stats-people li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.stats-rank {
+  font-size: 16px;
+  width: 30px;
+}
+
+.stats-name {
+  flex: 1;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.stats-amount {
+  font-weight: 600;
+  color: #27ae60;
+}
+
+.stats-count {
+  font-size: 12px;
+  color: #95a5a6;
+}
+
+.stats-empty {
+  color: #95a5a6;
+  font-size: 14px;
+  padding: 12px 0;
+}
+
+/* ── Recent Transactions ──────────────────── */
+
+.stats-recent {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 12px;
+}
+
+.stats-recent h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+#stats-recent-list {
+  list-style: none;
+}
+
+#stats-recent-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #f9f9f9;
+}
+
+.recent-name {
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.recent-desc {
+  color: #95a5a6;
+  font-size: 12px;
+}
+
+.recent-amount {
+  font-weight: 600;
+  color: #e67e22;
+  margin-left: auto;
+}
+
+.recent-time {
+  color: #bbb;
+  font-size: 11px;
+  width: 100%;
+}
+
+/* ── Table / List ──────────────────────────── */
+
+#proposal-list {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  min-width: 400px;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+thead {
+  background: #e8f5e9;
+}
+
+th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #2e7d32;
+  border-bottom: 2px solid #c8e6c9;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e8f5e9;
+  font-size: 13px;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr {
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+tbody tr:active {
+  background: #e8f5e9;
+}
+
+.col-title { width: auto; }
+.col-investment { width: auto; }
+.col-bump { width: auto; }
+.col-time { display: none; }
+.col-del { width: 36px; text-align: center; }
+
+/* 2x2 bump buttons on mobile */
+@media (max-width: 639px) {
+  .bump-cell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    white-space: normal;
+  }
+
+  .bump-btn {
+    margin-right: 0;
+    text-align: center;
+  }
+}
+
+.investment-cell {
+  font-weight: 600;
+  color: #27ae60;
+}
+
+.time-cell {
+  color: #95a5a6;
+  font-size: 12px;
+}
+
+/* ── Date Group Headers ───────────────────── */
+
+.date-group-row td {
+  padding: 0;
+  border-bottom: none;
+}
+
+.date-group-header {
+  padding: 14px 12px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2e7d32;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.date-dot {
+  font-size: 14px;
+}
+
+.date-count {
+  color: #95a5a6;
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.date-group-row:hover {
+  background: transparent !important;
+}
+
+.date-group-row:active {
+  background: transparent !important;
+}
+
+/* ── Quick-Add Buttons ────────────────────── */
+
+.bump-cell {
+  white-space: nowrap;
+}
+
+.bump-btn {
+  display: inline-block;
+  padding: 6px 10px;
+  margin-right: 4px;
+  border: 1px solid;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: #fff;
+  min-height: 34px;
+  min-width: 34px;
+}
+
+.bump-5  { color: #27ae60; border-color: #27ae60; }
+.bump-10 { color: #2980b9; border-color: #2980b9; }
+.bump-20 { color: #e67e22; border-color: #e67e22; }
+.bump-50 { color: #e74c3c; border-color: #e74c3c; }
+
+.bump-5:hover, .bump-5:active  { background: #27ae60; color: #fff; }
+.bump-10:hover, .bump-10:active { background: #2980b9; color: #fff; }
+.bump-20:hover, .bump-20:active { background: #e67e22; color: #fff; }
+.bump-50:hover, .bump-50:active { background: #e74c3c; color: #fff; }
+
+.bump-btn.bumping {
+  transform: scale(1.25);
+}
+
+/* ── Delete Button ───────────────────────── */
+
+.del-cell {
+  text-align: center;
+  padding: 8px 6px;
+}
+
+.del-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #bbb;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.del-btn:hover, .del-btn:active {
+  background: #e74c3c;
+  color: #fff;
+  border-color: #e74c3c;
+}
+
+/* ── Expand Toggle ───────────────────────── */
+
+.expand-toggle {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #2e7d32;
+  text-align: center;
+  line-height: 28px;
+  border-radius: 4px;
+  transition: all 0.15s;
+  vertical-align: middle;
+  margin-right: 6px;
+  background: #e8f5e9;
+}
+
+.expand-toggle:active {
+  background: #c8e6c9;
+}
+
+/* ── Contributor Panel ───────────────────── */
+
+.contrib-row td {
+  padding: 0;
+  border-bottom: 1px solid #e8f5e9;
+}
+
+.contrib-row:hover, .contrib-row:active {
+  background: transparent !important;
+}
+
+.contrib-panel {
+  padding: 10px 12px 12px 16px;
+  background: #fafff7;
+  border-left: 3px solid #c8e6c9;
+}
+
+.contrib-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2e7d32;
+  margin-bottom: 6px;
+}
+
+.contrib-list {
+  list-style: none;
+}
+
+.contrib-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.contrib-name {
+  width: 50px;
+  font-weight: 600;
+  color: #1a1a2e;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.contrib-bar-wrap {
+  flex: 1;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.contrib-bar {
+  height: 100%;
+  background: #2e7d32;
+  border-radius: 4px;
+  min-width: 3px;
+}
+
+.contrib-amount {
+  font-weight: 600;
+  color: #27ae60;
+  font-size: 12px;
+  text-align: right;
+  flex-shrink: 0;
+  min-width: 60px;
+}
+
+.contrib-count {
+  font-size: 11px;
+  color: #95a5a6;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.contrib-empty {
+  color: #95a5a6;
+  font-size: 13px;
+}
+
+.contrib-summary {
+  font-size: 12px;
+  color: #95a5a6;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #e8f5e9;
+}
+
+/* ── Empty state ───────────────────────────── */
+
+#empty-state {
+  text-align: center;
+  padding: 60px 0;
+  color: #95a5a6;
+}
+
+/* ── Editor Layout ─────────────────────────── */
+
+.editor-page {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.editor-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.editor-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.editor-sidebar {
+  background: #fff;
+  border-top: 1px solid #e0e0e0;
+  padding: 12px 14px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.editor-sidebar .sidebar-section {
+  min-width: 120px;
+}
+
+/* ── Editor Top Bar ────────────────────────── */
+
+.editor-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #fff;
+  border-bottom: 2px solid #c8e6c9;
+  min-height: 44px;
+}
+
+.back-btn {
+  color: #2e7d32;
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+  padding: 8px 0;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+.title-input {
+  flex: 1;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 6px;
+  border-radius: 4px;
+  background: transparent;
+  color: #1a1a2e;
+  outline: none;
+  min-width: 0;
+}
+
+.title-input:hover { border-color: #ddd; }
+.title-input:focus { border-color: #2e7d32; background: #fff; }
+
+/* ── Save Indicator ────────────────────────── */
+
+.save-indicator {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.save-indicator.saving { background: #fff3cd; color: #856404; }
+.save-indicator.saved  { background: #d4edda; color: #155724; }
+
+/* ── Quill Editor ──────────────────────────── */
+
+#quill-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  min-height: 0;
+}
+
+#quill-editor .ql-toolbar {
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+#quill-editor .ql-container {
+  flex: 1;
+  border: none;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+#quill-editor .ql-editor {
+  padding: 16px 14px;
+}
+
+/* ── Sidebar Sections ──────────────────────── */
+
+.sidebar-section h3 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #7f8c8d;
+  margin-bottom: 8px;
+}
+
+/* ── Users List ────────────────────────────── */
+
+#users-list {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#users-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.user-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.user-you {
+  color: #95a5a6;
+  font-size: 11px;
+}
+
+/* ── Investment ────────────────────────────── */
+
+.investment-display {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.currency-symbol {
+  font-size: 16px;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+.investment-input {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #27ae60;
+  outline: none;
+  width: 140px;
+}
+
+.investment-input:focus {
+  border-color: #27ae60;
+  box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.15);
+}
+
+.investment-formatted {
+  font-size: 12px;
+  color: #95a5a6;
+  margin-top: 4px;
+}
+
+/* ── Remote Cursors ────────────────────────── */
+
+.remote-cursor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.remote-cursor-caret {
+  position: absolute;
+  width: 2px;
+  top: 0;
+  bottom: 0;
+}
+
+.remote-cursor-label {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  padding: 1px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* ── Undo Toast ───────────────────────────── */
+
+.undo-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 16px;
+  right: 16px;
+  background: #1a1a2e;
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.undo-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.undo-btn {
+  background: transparent;
+  color: #f39c12;
+  border: 1px solid #f39c12;
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.undo-btn:hover, .undo-btn:active {
+  background: #f39c12;
+  color: #fff;
+}
+
+/* ════════════════════════════════════════════
+   Desktop / Tablet Overrides (≥ 640px)
+   ════════════════════════════════════════════ */
+
+@media (min-width: 640px) {
+  /* ── Table columns visible ─────────────── */
+  .col-bump { display: table-cell; }
+  .col-time { display: table-cell; }
+
+  /* ── Stats as sidebar ──────────────────── */
+  .list-layout {
+    display: flex;
+  }
+
+  .list-main {
+    flex: 1;
+    min-width: 0;
+    padding: 24px 20px;
+  }
+
+  .list-sidebar {
+    width: 300px;
+    border-left: 1px solid #e0e0e0;
+    border-top: none;
+    padding: 20px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  /* ── Editor sidebar ────────────────────── */
+  .editor-layout {
+    flex-direction: row;
+  }
+
+  .editor-sidebar {
+    width: 240px;
+    border-left: 1px solid #e0e0e0;
+    border-top: none;
+    padding: 16px;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+  }
+
+  #users-list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .investment-input {
+    width: 100%;
+  }
+
+  #quill-editor .ql-editor {
+    padding: 20px 28px;
+  }
+
+  /* ── Header ────────────────────────────── */
+  header h1 { font-size: 24px; }
+  .header-icon { font-size: 26px; }
+
+  /* ── Undo toast ────────────────────────── */
+  .undo-toast {
+    left: 50%;
+    right: auto;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(80px);
+  }
+
+  .undo-toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── Bump buttons ──────────────────────── */
+  .bump-btn {
+    padding: 4px 9px;
+    font-size: 11px;
+    min-height: auto;
+    min-width: auto;
+  }
+
+  /* ── Delete ────────────────────────────── */
+  .del-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+    min-height: auto;
+    min-width: auto;
+  }
+
+  /* ── Expand toggle ─────────────────────── */
+  .expand-toggle {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+    line-height: 22px;
+  }
+}
+
+/* ════════════════════════════════════════════
+   Large Desktop (≥ 1024px)
+   ════════════════════════════════════════════ */
+
+@media (min-width: 1024px) {
+  .list-sidebar {
+    width: 320px;
+  }
+
+  .editor-sidebar {
+    width: 260px;
+  }
+
+  #quill-editor .ql-editor {
+    padding: 24px 32px;
+    max-width: 800px;
+  }
+}
